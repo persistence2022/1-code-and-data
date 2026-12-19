@@ -1,0 +1,5 @@
+channel,station_m,records,total_samples,run_id,file,max_within_record_span_MNm,highest_occupied_range_MNm,bin_spacing_MNm,assumed_lower_edge_MNm,records_reaching_lower_edge
+My,80.5,342,2976342,215,2.4Bd0v16_s737.txt,163.7361,163.15,1.3,162.5,1
+My,87.5,342,2976342,215,2.4Bd0v16_s737.txt,153.3437,163.15,1.3,162.5,0
+Mz,80.5,342,2976342,158,1.2d8v20_s21.txt,15.16788,15.21,0.18,15.12,1
+Mz,87.5,342,2976342,158,1.2d8v20_s21.txt,15.13194,15.21,0.18,15.12,1

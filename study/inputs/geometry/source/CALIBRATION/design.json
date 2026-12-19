@@ -1,0 +1,59 @@
+{
+  "id": "calibration_TEST_N_N7_D22",
+  "bottom_diameter_m": 22,
+  "shape_exponent": 1.6,
+  "panel_count": 7,
+  "sections": {
+    "leg": [
+      [
+        0.97,
+        0.032
+      ],
+      [
+        0.97,
+        0.032
+      ],
+      [
+        0.97,
+        0.028
+      ],
+      [
+        0.97,
+        0.028
+      ],
+      [
+        0.97,
+        0.024
+      ],
+      [
+        0.97,
+        0.024
+      ],
+      [
+        0.97,
+        0.024
+      ]
+    ],
+    "brace": [
+      0.42,
+      0.01
+    ],
+    "crossbar": [
+      0.348,
+      0.007
+    ]
+  },
+  "max_element_length_m": 2,
+  "lattice_mass_factor": 1,
+  "lattice_gravity_mass_factor": 1,
+  "panel_spacing": "equal_height",
+  "n_modes": 6,
+  "study_role": "Calibration structure design parameters",
+  "connection": {
+    "flange_bolt_count": 32,
+    "gusset_set": "12_6"
+  },
+  "topology": "N",
+  "freeze_reference_gravity": false,
+  "node_design_qualified": false
+}

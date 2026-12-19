@@ -1,0 +1,18 @@
+{
+  "Source": "Constructed finite nonnegative spectra",
+  "CountSource": 30.0,
+  "CountCompressed": 30.0,
+  "TrainingDamageSource": 114.0625,
+  "TrainingDamageCompressed": 114.0625,
+  "TrainingSourceLowFraction": 0.0027397260273972603,
+  "TrainingCompressedLowFraction": 0.0033732876712328766,
+  "MaxQuadratureResidual": 4.787836793695988e-16,
+  "DomainSourceNodes": 7,
+  "DomainRetainedNodes": 5,
+  "InternalNodes": 1,
+  "DomainClosedInterval": [
+    0.5,
+    2.0
+  ],
+  "MaxInsideDomainErrorPct": 2.220446049250313e-14
+}

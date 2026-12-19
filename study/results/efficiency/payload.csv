@@ -1,0 +1,15 @@
+Channel,Method,SourceNodes,InternalNodes,PositiveNodes,CoreBytes,ResidentBytes
+My,PooledDense,94,49,51,1504,1504
+My,FullPrefix,94,49,51,2280,2280
+My,DomainDensePooled,94,49,51,832,2336
+My,DomainMomentDensePooled,94,49,51,824,2328
+My,DomainIndexPooled,94,49,51,1216,2720
+My,DomainDensePrefix,94,49,51,832,3112
+My,DomainIndexPrefix,94,49,51,1216,3496
+Mz,PooledDense,80,65,67,1280,1280
+Mz,FullPrefix,80,65,67,1944,1944
+Mz,DomainDensePooled,80,65,67,1088,2368
+Mz,DomainMomentDensePooled,80,65,67,1080,2360
+Mz,DomainIndexPooled,80,65,67,1600,2880
+Mz,DomainDensePrefix,80,65,67,1088,3032
+Mz,DomainIndexPrefix,80,65,67,1600,3544

@@ -1,0 +1,15 @@
+﻿Channel,Method,MedianSeconds,P10Seconds,P90Seconds
+My,DomainMomentDensePooled,1.5205e-05,1.4675e-05,1.611e-05
+My,PooledDense,3.545e-06,3.365e-06,3.96e-06
+My,DomainIndexPooled,2.813e-05,2.711e-05,3.6075e-05
+My,DomainDensePrefix,3.337e-05,3.2365e-05,3.7595e-05
+My,FullPrefix,2.2565e-05,2.2065e-05,2.3745e-05
+My,DomainDensePooled,1.533e-05,1.482e-05,2.087e-05
+My,DomainIndexPrefix,4.9355e-05,4.515e-05,6.0955e-05
+Mz,DomainIndexPrefix,4.3945e-05,4.2505e-05,5.017e-05
+Mz,PooledDense,3.26e-06,3.135e-06,3.385e-06
+Mz,DomainIndexPooled,2.7395e-05,2.646e-05,3.24e-05
+Mz,FullPrefix,2.01e-05,1.9915e-05,2.0465e-05
+Mz,DomainDensePooled,1.293e-05,1.2655e-05,1.792e-05
+Mz,DomainMomentDensePooled,1.2475e-05,1.2175e-05,1.4175e-05
+Mz,DomainDensePrefix,2.9265e-05,2.8235e-05,3.1905e-05

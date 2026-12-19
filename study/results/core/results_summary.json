@@ -1,0 +1,16 @@
+{
+  "new_models": 12,
+  "queries": 144,
+  "evaluation_records": 4608,
+  "primary": {
+    "Factor": "3",
+    "Accepted": 124,
+    "Queries": 144,
+    "Nodes": 118,
+    "Bytes": 1920,
+    "PooledBytes": 2784,
+    "MaxAcceptedRelError": 8.881784197001252e-16
+  },
+  "prior_screen_used_for_selection": true,
+  "independent_scope": "Section responses in a shared structural model family"
+}

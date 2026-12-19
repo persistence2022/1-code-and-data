@@ -1,0 +1,62 @@
+{
+  "id": "N_G04",
+  "bottom_diameter_m": 23.25,
+  "shape_exponent": 1.75,
+  "panel_count": 8,
+  "sections": {
+    "leg": [
+      [
+        0.97,
+        0.032
+      ],
+      [
+        0.97,
+        0.032
+      ],
+      [
+        0.97,
+        0.028
+      ],
+      [
+        0.97,
+        0.028
+      ],
+      [
+        0.97,
+        0.028
+      ],
+      [
+        0.97,
+        0.024
+      ],
+      [
+        0.97,
+        0.024
+      ],
+      [
+        0.97,
+        0.024
+      ]
+    ],
+    "brace": [
+      0.43,
+      0.0095
+    ],
+    "crossbar": [
+      0.37,
+      0.0085
+    ]
+  },
+  "max_element_length_m": 2,
+  "lattice_mass_factor": 1,
+  "lattice_gravity_mass_factor": 1,
+  "panel_spacing": "equal_height",
+  "n_modes": 0,
+  "study_role": "Prespecified structural-section holdout within shared N/X3 family",
+  "connection": {
+    "flange_bolt_count": 32,
+    "gusset_set": "12_6"
+  },
+  "topology": "N",
+  "node_design_qualified": false
+}

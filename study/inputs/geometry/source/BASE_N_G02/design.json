@@ -1,0 +1,54 @@
+{
+  "id": "BASE_N_G02",
+  "bottom_diameter_m": 29.25,
+  "shape_exponent": 1.75,
+  "panel_count": 6,
+  "sections": {
+    "leg": [
+      [
+        0.97,
+        0.032
+      ],
+      [
+        0.97,
+        0.028
+      ],
+      [
+        0.97,
+        0.028
+      ],
+      [
+        0.97,
+        0.028
+      ],
+      [
+        0.97,
+        0.024
+      ],
+      [
+        0.97,
+        0.024
+      ]
+    ],
+    "brace": [
+      0.43,
+      0.01
+    ],
+    "crossbar": [
+      0.35,
+      0.007
+    ]
+  },
+  "max_element_length_m": 2,
+  "lattice_mass_factor": 1,
+  "lattice_gravity_mass_factor": 1,
+  "panel_spacing": "equal_height",
+  "n_modes": 6,
+  "study_role": "Source structural design for section-response evaluation.",
+  "connection": {
+    "flange_bolt_count": 32,
+    "gusset_set": "12_6"
+  },
+  "topology": "N",
+  "node_design_qualified": false
+}
