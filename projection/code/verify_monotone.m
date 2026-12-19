@@ -1,6 +1,6 @@
 function verify_monotone(mode)
-% Independent interval test using signed increments multiplied by box endpoints.
-% Input paths and comparison arrays originate in the same study folder.
+
+
 if nargin==0,mode='all';end
 root=fileparts(fileparts(mfilename('fullpath')));out=fullfile(root,'evidence');work=fullfile(root,'work');
 rd=@(p) readtable(fullfile(out,p+".csv"),'VariableNamingRule','preserve','TextType','string');
@@ -11,7 +11,7 @@ assert(isequal(K.PairID(K.stage==1),P.PairID)&&isequal(P.PairID,(1:48)'))
 lo=min(k0,k1);hi=max(k0,k1);
 wide_lo=lo-0.1*(hi-lo);wide_hi=hi+0.1*(hi-lo);
 a=all(m>=lo&m<=hi,2);b=all(m>=wide_lo&m<=wide_hi,2);
-% A single positive multiple inside the original box certifies the same direction.
+
 scales=zeros(48,1);
 for i=1:48
  L=0;H=Inf;

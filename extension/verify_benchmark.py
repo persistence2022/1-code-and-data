@@ -13,8 +13,8 @@ def read(path):
 
 
 def check_spread(e, r, n, knee):
-    # Split the bin at the knee, then integrate each branch with a Gauss rule
-    # exact on polynomials through degree five.
+
+
     x, w = np.polynomial.legendre.leggauss(3)
     errors = []
     for q in e.itertuples():
@@ -44,8 +44,8 @@ def check_table(seg, r, n, knee):
         model = v[j]*(t/a[j])**slope
         return model/ref-1
 
-    # On each piece the log ratio is concave in log coefficient.
-    # Ternary search recovers the maximum. Minima occur at endpoints.
+
+
     lo, hi = bounds[:-1].copy(), bounds[1:].copy()
     for _ in range(50):
         left = lo+(hi-lo)/3

@@ -1,4 +1,4 @@
-"""Usage: python selection.py DATA_ROOT RESULTS_WITH_EXPANDED_CSV NEW_OUTPUT_DIRECTORY"""
+
 from pathlib import Path
 import sys
 import pandas as pd

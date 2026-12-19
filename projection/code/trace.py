@@ -1,7 +1,7 @@
 from monotone import *
 from itertools import product
 def main():
- # First 20 time steps, first record, first predefined location.
+
  r=next(run_manifest().itertuples())
  x=sixsample(r);K=read(OUT/'six_positions.csv')
  k=K[K.PairID==1].sort_values('stage').iloc[:,2:].values

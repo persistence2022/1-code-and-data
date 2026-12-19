@@ -1,5 +1,5 @@
 function out=run_projection(package,study,work,python)
-% Project synchronized interface loads in an isolated analysis directory.
+
 home=fullfile(work,'projection');
 assert(~isfolder(home),'Choose a fresh work folder.');
 mkdir(home);code=fullfile(home,'code');copyfile(fullfile(package,'projection','code'),code);

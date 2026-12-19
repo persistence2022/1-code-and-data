@@ -1,5 +1,5 @@
 function verify_order(mode)
-% Independent generation of paired load sequences, including stored reversal times.
+
 if nargin==0,mode='all';end
 here=fileparts(fileparts(mfilename('fullpath')));
 out=fullfile(here,'evidence');

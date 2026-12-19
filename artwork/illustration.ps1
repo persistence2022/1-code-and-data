@@ -1,4 +1,4 @@
-param([string]$Items='F02,F01',[string]$Folder='')
+﻿param([string]$Items='F02,F01',[string]$Folder='')
 $ErrorActionPreference='Stop'
 if(-not $Folder){$Folder=Join-Path $PSScriptRoot 'drawings'}
 $base=(Resolve-Path -LiteralPath $Folder).Path
@@ -12,7 +12,7 @@ try{$app=[Runtime.InteropServices.Marshal]::GetActiveObject('Illustrator.Applica
 }
 if($null -eq $app){throw 'Unable to bind Illustrator'}
 foreach ($n in ($Items -split ',')){
- if($n -notmatch '^(F[0-1][0-9]|S0[1-8]|GA)$'){throw 'Unknown source'}
+ if($n -notmatch '^(F[0-1][0-9]|S0[1-9]|GA)$'){throw 'Unknown source'}
  $json=ConvertTo-Json (Join-Path $base $n) -Compress
  $script=@"
 (function(){

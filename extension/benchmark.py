@@ -50,12 +50,12 @@ def equal_width(r, n, k):
 
 
 def adaptive_bins(r, n, center, k):
-    """Minimize the within-group squared log-range error at fixed k.
 
-    The objective weights a point by its contribution to center damage.
-    The returned bin uses the *cycle*-weighted arithmetic mean, the same
-    representative as equal-width binning. No query data enter the fit.
-    """
+
+
+
+
+
     z = center*r/KNEE
     weight = n * np.minimum(z**5, z**3)
     lr = np.log(r)
@@ -84,13 +84,13 @@ def adaptive_bins(r, n, center, k):
 
 
 def log_candidates(r, n, x, y):
-    """All possible extrema for linear interpolation of log D in log a.
 
-    Each smooth piece of the reference is H*a^3+L*a^5. On a table
-    segment with log slope s, equality of log slopes has at most one
-    isolated solution a^2=(s-3)*H/((5-s)*L). Constant-ratio segments
-    need only their endpoints.
-    """
+
+
+
+
+
+
     knees = KNEE / r
     events = np.unique(np.r_[x, knees[(knees > x[0]) & (knees < x[-1])]])
     left, right = events[:-1], events[1:]
@@ -111,7 +111,7 @@ def table_damage(a, x, y):
 
 
 def greedy_table(r, n, lo, hi, k):
-    """Insert a global absolute relative-error maximizer at each step."""
+
     x = np.array([lo, hi])
     while len(x) < k:
         y = damage(x, r, n)
@@ -125,7 +125,7 @@ def greedy_table(r, n, lo, hi, k):
 
 
 def spread_uniformly(a, r, n, h):
-    """Conditional mean damage when each bin is uniformly populated."""
+
     ll = a[:, None]*(r-h)/KNEE
     uu = a[:, None]*(r+h)/KNEE
 
@@ -166,8 +166,8 @@ def study(root):
                 ("Log_table", denominator, greedy_table(r, n, lo, hi, pairs))])
         for method, div, (x, y) in methods:
             istable = method == "Log_table"
-            # All guarded spectra pay explicitly for two interval bounds.
-            # The first and last table abscissae already encode them.
+
+
             size = 16*(len(x)+int(not istable))
             if size*div > 16*(cap+1) or np.any(y <= 0) or np.any(np.diff(x) <= 0):
                 raise ValueError("Invalid payload")

@@ -5,7 +5,8 @@ from comparisons import F09,F11
 from archiveplots import F10,S02,S03
 from timings import S07,S08
 from projection_plots import F04,F05
-from workflow import F01,GA
+from workflow import GA
+from workflow_f01 import F01
 from calibration_plot import S04
 from tail_plot import S05
 from application_plot import S06

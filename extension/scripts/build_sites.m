@@ -1,6 +1,6 @@
 function build_sites(dataRoot, outDir)
-% BUILD_SITES: registered points and revised-design static response candidates.
-% Supply a fresh output directory, or use the default extension/rebuilt.
+
+
 root=fileparts(fileparts(mfilename('fullpath')));
 if nargin<1, dataRoot=fileparts(root); end
 if nargin<2, outDir=fullfile(root,'rebuilt'); end
@@ -27,7 +27,7 @@ for gid=unique(P.Geometry,'stable')'
     sol=solve_structure(m,"",0);
     assert(sol.Audit.max_static_relative_residual<1e-6)
     T=geo_extract(m,sol,gid);
-    % geo_extract sorts by case, element and end. This order resolves ties.
+
     A=P(P.Geometry==gid,:);
     assert(height(A)==4)
     e=A.Element; en=A.End; theta=A.theta_rad; tag="original"+string(A.PairID);

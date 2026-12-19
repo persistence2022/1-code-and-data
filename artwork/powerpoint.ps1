@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('F01','F03','GA')][string]$Figure,[ValidateSet('draw','export')][string]$Action='draw',[string]$Folder='')
+﻿param([Parameter(Mandatory=$true)][ValidateSet('F01','F03','S09','GA')][string]$Figure,[ValidateSet('draw','export')][string]$Action='draw',[string]$Folder='')
 $ErrorActionPreference = 'Stop'
 if(-not $Folder){$Folder=Join-Path $PSScriptRoot 'drawings'}
 $dir=(Resolve-Path -LiteralPath $Folder).Path

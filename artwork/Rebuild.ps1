@@ -1,4 +1,4 @@
-param(
+﻿param(
  [Parameter(Mandatory=$true)][string]$BuildFolder,
  [string]$PythonExecutable='python',
  [string]$StudyRoot='',
@@ -9,8 +9,8 @@ param(
  [switch]$NumericalOnly
 )
 $ErrorActionPreference='Stop'
-$selected=@('F01','F02','F03','F04','F05','F06','F07','F08','F09','F10','F11','S01','S02','S03','S04','S05','S06','S07','S08','GA')
-$diagrams=@('F01','F03','GA')
+$selected=@('F01','F02','F03','F04','F05','F06','F07','F08','F09','F10','F11','S01','S02','S03','S04','S05','S06','S07','S08','S09','GA')
+$diagrams=@('F01','F03','S09','GA')
 $target=[IO.Path]::GetFullPath($BuildFolder)
 if(Test-Path -LiteralPath $target){throw "Choose an unused output folder."}
 if($target.StartsWith(([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))+'\'),[StringComparison]::OrdinalIgnoreCase)){throw 'Specify a new folder outside the paper package.'}
@@ -34,7 +34,7 @@ try{
   Invoke-PlotPython 'from_scenes.py' $selected
  }else{
   if($NumericalOnly){Invoke-PlotPython 'build.py' @('quantitative')}
-  else{Invoke-PlotPython 'build.py' @('all')}
+  else{Invoke-PlotPython 'build.py' @('all'); Invoke-PlotPython 'spatial_s09.py' @()}
  }
  if($NumericalOnly){
   $selected=@($selected|Where-Object {$_ -notin $diagrams})

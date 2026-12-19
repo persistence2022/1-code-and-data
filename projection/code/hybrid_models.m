@@ -1,5 +1,5 @@
 function hybrid_models(mode)
-% Component-wise factorial comparison at the original discrete thicknesses.
+
 if nargin==0,mode='all';end
 root=fileparts(fileparts(mfilename('fullpath')));out=fullfile(root,'evidence');
 stage=getenv('FATIGUE_STUDY');assert(isfolder(stage));

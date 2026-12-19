@@ -1,4 +1,4 @@
-"""Conditional retention and damage errors, drawn from the projection tables."""
+
 from engine import *
 
 def tables(name,keys):
@@ -12,7 +12,7 @@ def tables(name,keys):
     return frames
 
 def arrays(f,seq):
-    """Save physical values in the native drawing and check the supplied arrays."""
+
     axes=[]
     for i,series in enumerate(seq,1):
         curves=[]
@@ -100,7 +100,7 @@ def F04():
         if j.Retain:
             f.sym(x,a.Y(.478),'^',orange,2.4,orange,.65)
             f.line(x,a.Y(.415),x,top-4,orange,.75,dot)
-    # Show the sign ambiguity at the sixteenth increment in kPa.
+
     j=trace.iloc[15];assert j.Increment==16 and j.MinMPa<0<j.MaxMPa
     xm=a.X(11);f.text(xm,a.Y(.43),'Sample 16 (kPa)',9.7,ink,'center','b')
     x=lambda value:xm+8.3*(value+2.1)

@@ -1,15 +1,15 @@
-"""Check both reductions in series for a new six-action stress projection.
 
-The two end models fix the sample mask in advance. After fitting the midpoint
-model, apply the actual coefficient vector to only the retained load rows.
-Check the final count and damage against direct use of the full histories.
-"""
+
+
+
+
+
 from monotone import certify, sixsample, run_manifest, read, write, OUT, np, pd
 from response import rainfall, KNEE, thin, curve
 import sys
 
 def project(x, b):
-    # A fixed summation order makes the reference and the selected rows comparable.
+
     return np.einsum('ij,j->i', x, b, optimize=False) * 1.e-6
 
 def full_damage(r, n, gamma):
@@ -25,8 +25,8 @@ def joint(pilot=False):
     mid = read(OUT/'mid_positions.csv').sort_values('PairID')
     assert np.array_equal(mid.PairID, np.arange(1,49))
     actual = mid[ranges].values
-    # The midpoint design is not used when constructing the boxes or selecting rows.
-    # Intersect the six scalar intervals for a common positive multiple.
+
+
     for x,l,h in zip(actual,lower,upper):
         mask = x != 0
         assert ((l[~mask] <= 0) & (h[~mask] >= 0)).all()
@@ -50,7 +50,7 @@ def joint(pilot=False):
                 r,n = rainfall(y)
                 z = r/KNEE
                 nodes,weights,inside,_ = thin(z,n,1.,1.3)
-                # Full projection and direct counting provide the independent data path.
+
                 yref = project(x,actual[i])
                 assert np.array_equal(yref[union],y)
                 rr,nn = rainfall(yref)

@@ -1,7 +1,7 @@
 function residuals(mode)
-% Diagnostic at the actual winner among the four preselected candidates.
-% Open-record decomposition keeps every half cycle, as in the paper.
-% A rotated, closed block is a sensitivity test only.
+
+
+
 if nargin==0,mode="all";end
 root=fileparts(fileparts(mfilename('fullpath')));
 out=fullfile(root,'evidence');work=fullfile(root,'work');

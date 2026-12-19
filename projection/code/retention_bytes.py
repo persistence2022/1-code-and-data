@@ -1,10 +1,10 @@
-"""Numerical payload for synchronised rows with original sample times."""
+
 from monotone import certify, read, run_manifest, sixsample, OUT, write
 import numpy as np
 import pandas as pd
 
 def encode(x, keep, scheme):
-    """Record length, starting time and spacing are common to all layouts."""
+
     assert x.shape == (len(keep),6) and len(keep)<2**32
     if scheme == 'mask':
         positions = np.packbits(keep, bitorder='little').tobytes()

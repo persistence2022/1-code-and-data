@@ -1,5 +1,5 @@
 function factorial_count(mode)
-% Same two unmodified endpoint archives, two combinations of the two member groups.
+
 if nargin==0,mode='all';end
 root=fileparts(fileparts(mfilename('fullpath')));out=fullfile(root,'evidence');work=fullfile(root,'work');
 rd=@(p)readtable(fullfile(out,p+".csv"),'VariableNamingRule','preserve','TextType','string');

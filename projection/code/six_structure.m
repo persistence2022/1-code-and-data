@@ -1,5 +1,5 @@
 function six_structure(mode)
-% Six simultaneous cut actions. Output coefficients Pa/N and Pa/(N m).
+
 if nargin==0,mode='all';end
 here=fileparts(fileparts(mfilename('fullpath')));
 work=fullfile(here,'work');out=fullfile(here,'evidence');
@@ -39,8 +39,8 @@ for i=ids
   energy=max(abs(E.SumElement_J-E.ExternalWork_J)./max(abs(E.ExternalWork_J),realmin));
   corr=[max(R.ForceClosure_N) max(R.MomentClosure_Nm) energy result.Audit.max_static_relative_residual];
   assert(max(corr)<1e-6)
-  % For any unit action geo_extract returns a signed stress per applied load.
-  % Its Pa_per_Nm labels are divided here by the actual N or N m scale.
+
+
   [T,peak]=geo_extract(m,result,gid);
   if j==1,ref=B(B.Geometry==b,:);else,ref=Q(Q.Geometry==gid,:);end
   assert(height(ref)==2)

@@ -17,8 +17,8 @@ def cone():
  assert (test>=lo).all()and(test<=hi).all()
  write('cone_limits.csv',pd.DataFrame(dict(PairID=np.arange(1,49),Direct=valid,Low=L,High=H,Multiplier=scale,Cone=(H>L))))
  print('Direct',sum(valid),'positive cone',sum(H>L))
- # For already-covered locations the original rule checked all samples;
- # verify the additional cases on their own, including the complete group maximum.
+
+
  gg=read(OUT/'sample_groups.csv')
  pt=read(OUT/'sample_points.csv').set_index(['id','PairID'])
  out=[]
@@ -30,7 +30,7 @@ def cone():
    v=xx@km[sl].T/1e6
    ref=[];pred=[];gaps=[]
    for l,i in enumerate(ids):
-    # The scale is used for the box membership test only.
+
     dz,rg,q=response0(v[:,l]);dy,rr,w=response0(v[k,l])
     assert np.array_equal(rg,rr)and np.array_equal(q,w)
     ref.append(dz);pred.append(dy)

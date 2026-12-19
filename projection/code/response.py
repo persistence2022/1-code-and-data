@@ -12,7 +12,7 @@ def index_curve(rv,n,x):
  hi=np.r_[np.cumsum((n*rv**3)[::-1])[::-1],0.]
  return (x**5*lo[ix]+x**3*hi[ix])/1e7
 def thin(rv,n,x0,x1):
- # rv is the full range scaled to equal unity at the fatigue knee for x=1.
+
  lo=rv<=1/x1;hi=rv>=1/x0;it=~(lo|hi)
  def ends(mask,p):
   ranges=rv[mask];weights=n[mask]

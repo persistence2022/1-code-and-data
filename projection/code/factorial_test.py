@@ -1,5 +1,5 @@
-"""Compare the two coordinated endpoint designs with two one-group changes.
-Match all combinations to the original signed material positions and record ids."""
+
+
 from monotone import *
 def inclusive(x,lo,hi):
     nonzero=x!=0

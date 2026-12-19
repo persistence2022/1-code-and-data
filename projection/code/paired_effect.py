@@ -36,8 +36,8 @@ def opt(idx,b,y):
  under=1-b.straight(ii,a)/y[ii]
  over=b.straight(jj,a)/y[jj]-1
  assert abs(under-over)<2e-10 and np.max(np.abs(er))<=max(under,over)+2e-11
- # For every smaller multiplier the first witness is at least as far below the target.
- # For every larger multiplier the second witness is at least as far above the target.
+
+
  return dict(OptimalRatio=a,BestWorstError=max(under,over),LowerWitness=int(ii+1),UpperWitness=int(jj+1),NegativeGap=under,PositiveGap=over,MedianAtOpt=np.median(np.abs(er)),Q90AtOpt=np.quantile(np.abs(er),.90))
 def spec(s):
  r,n=rainfall(s)

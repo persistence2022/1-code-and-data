@@ -1,5 +1,5 @@
 function check_cycles(dataRoot,outDir)
-% Independent MATLAB rainflow totals on the three angular test records.
+
 root=fileparts(fileparts(mfilename('fullpath')));
 if nargin<1, dataRoot=fileparts(root); end
 if nargin<2, outDir=fullfile(root,'rebuilt'); end

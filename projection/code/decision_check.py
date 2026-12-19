@@ -1,4 +1,4 @@
-"""Assess the effects at the original four-location maximum."""
+
 from common import *
 def main():
     x=read(OUT/'hybrid_effect.csv')
@@ -11,7 +11,7 @@ def main():
     w['BaselinePeakHigh']=w.groupby('Geometry').D00.rank(ascending=False,method='first')<=86
     w=w.set_index(['Geometry','id']).sort_index()
     assert w.index.equals(p.index)and np.array_equal(w.D00,p.D00)and np.array_equal(w.BaselinePeakHigh,p.High)
-    # Peak of the modified design can refer to a different member.
+
     w['RemoteAfterPeak']=np.where(w.Group=='lattice_brace',p.D01,p.D10)/w.D00-1
     assert (w.RemoteAfterPeak>=w.Remote-1e-11).all()
     w['Shifted']=w.RemoteAfterPeak-w.Remote>1.e-11

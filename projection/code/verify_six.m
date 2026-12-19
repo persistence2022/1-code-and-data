@@ -1,5 +1,5 @@
 function verify_six(mode)
-% Independently recount every projected stress and each time-order control.
+
 if nargin==0,mode="all";end
 root=fileparts(fileparts(mfilename('fullpath')));
 out=fullfile(root,'evidence');work=fullfile(root,'work');

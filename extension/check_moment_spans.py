@@ -34,7 +34,7 @@ def write_csv(path, rows):
 
 
 def read_spans(stream, expected_count):
-    stream.readline()  # File name
+    stream.readline()  
     numbers = stream.readline().decode("ascii").strip().split()
     labels = stream.readline().decode("ascii").strip().replace("'", "").split("\t")
     units = stream.readline().decode("ascii").strip().split("\t")

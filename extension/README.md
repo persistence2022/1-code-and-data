@@ -6,7 +6,7 @@ Use the parent package environment and leave the input tree intact. Run the pare
 |---|---|---|
 | S8.1, S20 | Sample times for a finite set of directions and for a box of coefficients | direction_records.csv, direction_summary.csv |
 | S8.2, S21 | Ranking by peak, duration-normalized peak and estimated peak, plus midpoint compression | selection_pairs.csv and printed summaries |
-| S8.3, S22–S23 | Additional sites, open-record rainflow counts and three circumferential grids | site_summary.csv, expanded.csv, grid_summary.csv, cycle_checks.csv, top_by_design.csv |
+| S8.3, S22–S23 and Fig. S9 | Additional sites, open-record rainflow counts and three circumferential grids | site_summary.csv, expanded.csv, grid_summary.csv, cycle_checks.csv, top_by_design.csv |
 | S8.4, S24 | Common storage budgets and continuous error extrema | budget_summary.csv, budget_extrema.csv, budget_queries.csv, budget_nodes.csv |
 | S8.5, S25 | Lower and upper bin edges, uniform within-bin ranges and a separate scale test | resolution_summary.csv, resolution_queries.csv, scale_sensitivity.csv |
 | S8.6, S26 | Per-record spans and occupied cells under two endpoint conventions | moment_spans.csv, moment_span_summary.csv, moment_support.csv, moment_support_summary.csv |

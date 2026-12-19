@@ -1,9 +1,9 @@
-"""Time-domain sufficient condition for lossless reuse of synchronized samples.
-An influence box is constructed only from the two end designs."""
+
+
 from prepare_six import sixsample
 from response import *
 def extrema(v):
- # First sample of each non-terminal plateau. Always keep the record endpoints.
+
  ix=np.flatnonzero(np.r_[True,v[1:]!=v[:-1]])
  keep=np.zeros(len(v),bool);keep[[0,-1]]=True
  if len(ix)>2:
@@ -13,7 +13,7 @@ def extrema(v):
 def keep_rows(v):
  return np.logical_or.reduce([extrema(x)for x in v.T])
 def certify(delta,lo,hi):
- # Each row of lo and hi refers to one material location, with six components.
+
  c=(lo+hi)/2;h=(hi-lo)/2
  z=delta@c.T
  w=abs(delta)@(h+np.maximum(abs(lo),abs(hi))*64*np.finfo(float).eps).T
@@ -35,7 +35,7 @@ def check():
     z=x@v
     a,w=rainfall(z);b,p=rainfall(z[k[:,i]])
     assert np.array_equal(a,b) and np.array_equal(p,w)
- # The nine-sample construction contains an exact cancellation.
+
  ex=read(OUT/'order_example.csv')
  for ab in ['A','B']:
   v=ex[[ab+'_x',ab+'_y']].values
@@ -80,13 +80,13 @@ def go(pilot=False):
     y=sm[:,j]
     ref,r0,n0=response0(y)
     assert ref>0
-    # Compare the two storage rules to direct counting at the new location.
+
     base=response0(y[src])[0];end=response0(y[old])[0]
     safe=y[join] if yes[j] else y
     new,r1,n1=response0(safe)
     fine,r2,n2=response0(y[joinw] if wide[j] else y)
     dk,r3,n3=response0(y[k[:,j]] if yes[j] else y)
-    # The same projected samples are subselected, so exact floating ranges should match.
+
     for rg,nn in [(r1,n1),(r2,n2),(r3,n3)]:
      assert np.array_equal(rg,r0) and np.array_equal(nn,n0)
     equal=np.rint(np.linspace(0,N-1,int(k[:,j].sum()))).astype(int)

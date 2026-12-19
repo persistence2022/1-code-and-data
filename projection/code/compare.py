@@ -1,4 +1,4 @@
-"""Check recomputed tables against the distributed numerical results."""
+
 from common import *
 def main():
     results=U/'projection/results'
@@ -15,7 +15,7 @@ def main():
             else:
                 x=a.to_numpy(float);y=b.to_numpy(float)
                 assert np.isfinite(x).all() and np.isfinite(y).all(),(file.name,key)
-                # Use relative accuracy for raw damage even when it is extremely small.
+
                 strict=key in ('D00','D10','D01','D11','target','target130','base','Truth','Peak','Full','SelectedTrue','PredictedPeak','Damage1','Damage130')
                 atol=0. if strict else 2e-12
                 tol=atol+1e-10*np.maximum(abs(x),abs(y))

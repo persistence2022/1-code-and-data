@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 def turns(y):
-    """First point of each interior plateau, and both record endpoints."""
+
     diff=np.diff(y,axis=0)
     keep=np.ones(y.shape,dtype=bool)
     keep[1:-1]=(diff[:-1]*diff[1:]<0)
@@ -27,7 +27,7 @@ def main(root,out):
     fields='Fx Fy Fz Mx My Mz'.split()
     b0,b1=[coeff[coeff.stage==i].sort_values('PairID')[fields].values for i in (1,2)]
     bm=rd('mid_positions').sort_values('PairID')[fields].values
-    # Mix the three force coefficients of the first design and the moments of the other.
+
     mix=np.column_stack((b0[:,:3],b1[:,3:]))
     names=rd('paired_positions').sort_values('PairID').Geometry.to_numpy(dtype=str).reshape(12,4)
     assert (names==names[:,0,None]).all()

@@ -39,7 +39,7 @@ def history(data, row):
 
 
 def damage(s):
-    """Three-point rainflow on a finite open record. Do not close the residue."""
+
     a = s[np.r_[True, s[1:] != s[:-1]]]
     if len(a) < 2:
         return 0.
@@ -120,7 +120,7 @@ def site_test(pool, data, folder, raw):
 def grid_block(arg):
     data, row, coeff = arg
     x = history(data, row)
-    # Successive batches limit memory. Each row is one fixed material point.
+
     values = []
     for begin in range(0, len(coeff), 64):
         projected = coeff[begin:begin+64] @ x.T / 1e6
@@ -132,7 +132,7 @@ def grid_test(pool, data, folder, raw, cases, workers):
     ends = read(folder/'x3_end_coefficients.csv')
     assert len(ends) == 1728 and (ends.Geometry == 'X3_G04').all()
     sites = read(folder/'sites.csv')
-    # Reconstruct every X3_G04 candidate independently from end coefficients.
+
     def matrix(term):
         return ends[[term+'_'+c for c in CHANNELS]].to_numpy()
     a, b, c = [matrix(k) for k in 'abc']

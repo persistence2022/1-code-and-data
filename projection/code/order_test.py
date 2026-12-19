@@ -1,4 +1,4 @@
-"""Combinatorial loss of response cycles under marginal reversal storage."""
+
 from common import *
 from collections import Counter
 from response import rainfall,curve
@@ -8,8 +8,8 @@ def reversal(u):
  i=np.r_[0,np.flatnonzero(np.sign(x[:-1])!=np.sign(x[1:]))+1,len(u)-1]
  return tuple(zip(i,u[i]))
 def seq(k,taper=False):
- # Every block shares the preceding zero and ends with one high, then zero sample.
- # Integer coordinates throughout; divide by 2*k for the dimensionless display scale.
+
+
  h=np.array([k+j if taper else 2*k for j in range(1,k+1)],dtype=np.int64)
  baseline=4*k*np.array([i for i in range(1,k+2)]+[0],dtype=np.int64)
  def make(m):
@@ -19,8 +19,8 @@ def seq(k,taper=False):
  same=np.zeros((k,k),dtype=np.int64);same[0,:]=1
  return make(same),make(np.eye(k,dtype=np.int64)),h
 def calculation():
- # This family uses v=(1,1), w=(1,-1), h=(1,0).
- # All directions have v_j(v) nonzero and 2 |v_j(v)| > |v_j(h)|.
+
+
  vs=np.array([[1,0],[0,1],[1,1],[1,-2],[-1,2],[-1,-3],[2,1],[2,-5],[3,-1],[1,8],[-3,1],[4,-7]],dtype=np.int64)
  assert np.all(2*abs(vs.sum(axis=1))>abs(vs[:,0]))
  result=[];samp=[];w=np.array([1,-1],dtype=np.int64);gap=0

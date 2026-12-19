@@ -1,5 +1,5 @@
 function mid_model(mode)
-% Intermediate design obtained by changing element thickness, before solving.
+
 if nargin==0,mode='all';end
 root=fileparts(fileparts(mfilename('fullpath')));out=fullfile(root,'evidence');
 stage=getenv('FATIGUE_STUDY');assert(isfolder(stage));
