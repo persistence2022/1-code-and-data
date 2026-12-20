@@ -21,8 +21,8 @@
   "relative_error_tolerance": 1e-10,
   "boundary_convention": "low z<=1/aU; high z>=1/aL; strictly interior retained",
   "normalization": "z = r/sqrt(r_min*r_max). The dimensionless coefficient alpha scales each normalized range relative to a unit knee.",
-  "input_coordinate": "Simulated My at 11.5 m in N m",
-  "scope": "342 simulated histories across seven design load cases and 62 strata",
+  "input_coordinate": "Simulated My in N m, station label 11.5 m",
+  "scope": "342 simulated histories grouped by seven design load case labels and 62 strata",
   "primary_outputs": "Relative damage errors, interior fraction, storage and extrapolation errors",
   "payload_convention": "Bytes in binary64 arrays for normalized ranges. Full spectrum 16 Ns, retained nodes 16 Nret + 16, direct moments 16 K + 32. Normalization data are shared.",
   "validation": "Boundary and residual half cycles carry weight 0.5. The full design includes each record."

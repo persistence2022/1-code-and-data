@@ -23,7 +23,7 @@ $target = Join-Path $env:TEMP ('tower_figures_' + [guid]::NewGuid().ToString('N'
 .\Rebuild.ps1 -BuildFolder $target -PythonExecutable python -MatlabExecutable matlab
 ```
 
-Supply absolute executable paths if the selected programs are outside PATH. The default input is `../study`. To draw from a fresh calculation, append `-StudyRoot` followed by the quoted path printed by `disp(report.reproduction_directory)` in MATLAB. Run one reconstruction at a time. To reproduce the seventeen quantitative figures from the study tables without desktop applications, use
+Supply absolute executable paths if the selected programs are outside PATH. The default input is `../study`. To draw from a fresh calculation, append `-StudyRoot` followed by the quoted path printed by `disp(report.reproduction_directory)` in MATLAB. The main analysis does not regenerate the spatial comparisons. Fig. 1 reads `extension/results/site_summary.csv`. Fig. S9 uses the five tables in [its drawing instructions](README_S09.md). Run one reconstruction at a time. To reproduce the seventeen quantitative figures from the study tables without desktop applications, use
 
 ```powershell
 $target = Join-Path $env:TEMP ('tower_plots_' + [guid]::NewGuid().ToString('N'))
@@ -44,6 +44,6 @@ Use `-FromScenes` for a full reconstruction from the supplied drawing coordinate
 - Times New Roman is used for labels and numbers. Scalar quantities and variable indices are italic. Units, operators, exponents written as numbers and descriptive indices are upright. Displayed formulae on slides use Cambria Math.
 - Blue circles and orange squares distinguish the y and z components in channel comparisons. Open and filled symbols distinguish resistance factors in Fig. 2. The low tail, interior and high tail use blue, green and orange, respectively. Intervals use light shading. Dashed or dotted references differ from solid data curves.
 - Steel blue, violet, green, blue and rose identify full summation, full indexing, retained nodes, indexed interior ranges and direct tail moments in timing comparisons. The seven methods use circles, diamonds, squares, hexagons, right-pointing triangles, upright triangles and inverted triangles in the order displayed on the time axes. Filled symbols give the first session and open symbols the second. The seven design load case labels retain their order and their marker and color assignments in Figs. 10 and S3.
-- Figs. 1, 3 and S9 use the centerline coordinates of the structural models. In Fig. 3 the first-bay details are elevations. The tower views are orthographic projections. The lattice height, loading interface and simulated moment-record elevation are distinct.
+- Figs. 1, 3 and S9 use the centerline coordinates of the structural models. In Fig. 3 the first-bay details are elevations. The tower views are orthographic projections. The modeled lattice ends at 81.9 m and the loading node is at 87.5 m. Simulation headers provide the station labels for the time histories.
 - The width factor in the compression example of Fig. 1 and the graphical abstract is 0.5. The combined coverage and storage example uses 3. Counts, storage and error statistics refer to the conditions printed in the respective panels and captions.
 

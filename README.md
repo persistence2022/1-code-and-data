@@ -1,12 +1,12 @@
-# When do compressed load spectra preserve fatigue damage in wind turbine towers?
+# Reusing load histories and rainflow spectra for fatigue assessment of wind turbine towers
 
-## Data and code for review
+## Data and code
 
-The repository for this study is [persistence2022/1-code-and-data](https://github.com/persistence2022/1-code-and-data). Clone it with `git clone https://github.com/persistence2022/1-code-and-data.git` or extract the submission archive. The root directory contains this README and the MATLAB entry point.
+The repository for this study is [persistence2022/1-code-and-data](https://github.com/persistence2022/1-code-and-data). Clone it with `git clone https://github.com/persistence2022/1-code-and-data.git` or extract the accompanying archive. The root directory contains this README and the MATLAB entry point.
 
-The main workflow below covers the original calculations through Supplementary Section S7. **Run the [additional analyses](extension/README.md) separately** for the finite projection sets, duration and site comparisons, storage benchmarks and load sensitivity tests in Section S8 and Tables S20–S26. The scripts and reference tables for those tests are in `extension`.
+The main workflow below covers the calculations in Supplementary Sections S1–S7. **Run the [additional analyses](extension/README.md) separately** for the finite projection sets, duration and site comparisons, combined peak errors, storage benchmarks, load sensitivity tests and joint exposure fit in Section S8 and Tables S20–S26. The scripts and reference tables for those tests are in `extension`.
 
-The manufacturer supplied the two 20-year range–mean matrices computed from time histories. The model applies each spectrum at 87.5 m. This is a point of application. The matrices carry no source elevation or individual record weights. Under the counting and binning conventions in Section S8.6, the closed 80.5 m simulation channels reproduce the occupied cells of the matrices. Matching occupied cells does not determine exposure weights. The separate six-action analysis uses the synchronous channels labeled 87.5 m.
+The manufacturer supplied two 20-year range–mean matrices derived from load histories. The model applies the spectra separately at the 87.5 m node. Under the counting and binning conventions of Section S8.6, the closed records labeled 80.5 m reproduce the occupied cells of both matrices. The joint fit estimates a common exposure multiplier per stratum for sensitivity analysis. All reference damage values use the supplied counts. Station labels identify the simulation channels. The six-action analysis uses the synchronous channels labeled 87.5 m.
 
 ## Reproduce the analysis
 
@@ -23,7 +23,7 @@ disp(report.reproduction_directory)
 
 Use a short, unused working path, with room for the nested output directories. The entry point reads the package and writes to the specified work directory. It re-extracts the loading histories, recomputes 36 structural load cases for 12 section variants, evaluates the 144 tower queries, constructs six perturbations of the calibration spectra and calculates interval extrema and calibration ranks. The archive analysis evaluates 25 coefficient intervals for each of 342 records. The workflow also propagates finite calibration errors, classifies the torsion queries at unit damage and moves each normalized evaluation interval to nine positions. The comparisons cover 187 tables for these analyses. A further 28 tables cover reuse after a change in load projection.
 
-The [projection guide](projection/README.md) describes the six simultaneous forces and moments, signed stress coefficients, sample selection, reweighting of the projected spectra and alternative estimates of damage. This part uses the same 342 histories. The source channels for the stress projections are at 87.5 m. The normalized single-channel study uses the bending moment at 11.5 m. Both analyses retain the original record identifiers.
+The [projection guide](projection/README.md) describes the six simultaneous forces and moments, signed stress coefficients, sample selection, reweighting of the projected spectra and alternative estimates of damage. This part uses the same 342 histories. The stress projections use channels labeled 87.5 m. The normalized single-channel study uses the bending moment labeled 11.5 m. Both analyses retain the original record identifiers.
 
 The run summary is written to `execution_report.json` in the work directory. Within `report.reproduction_directory`, `results` holds the new estimates and `checks/result_equivalence.csv` reports differences by column. The numerical comparison uses an absolute tolerance of 5 × 10⁻¹⁴ plus 3 × 10⁻¹² times the larger absolute value. The scientific tolerances and the coefficient ranges are specified in [the evaluation design](study/config/evaluation_protocol.txt). The supplementary calculations are in the `supplement` directory of the run.
 
@@ -33,7 +33,7 @@ The run summary is written to `execution_report.json` in the work directory. Wit
 |---|---|
 | `raw/histories` | 35 ZIP archives containing 342 time histories from the load simulations. Each file retains the channel labels, units and all 55 numeric columns. The first line gives the file name in place of the original machine path. |
 | `raw/original_file_manifest.csv` | Run number, volume, member name, byte count, SHA-256 of the distributed record and SHA-256 of the original content after the first line. |
-| `raw/load_analysis_manifest.csv` | Design load case, yaw, wind speed, seed where applicable, duration and sample count. The row order defines the run numbers. |
+| `raw/load_analysis_manifest.csv` | Design load case (DLC) label, yaw, wind speed, seed where applicable, duration and sample count. The row order defines the run numbers. |
 | `study/inputs/core/markov_normalized_long.csv` | Two 128 × 128 mean–range matrices for the 20-year interface spectra, including zero cells. Each row gives the channel, bin indices, source cell, mean, full range, half range and cycle count. The analysis uses full moment ranges in N m. |
 | `study/inputs/core/development_queries.csv` | Calibration coefficients. The fitting subset has PrimaryTraining = 1 and GammaM = 1. |
 | `study/inputs/core/prior_screen_queries.csv` | Earlier section responses used to choose the principal interval width and to compare controlling locations. |
@@ -41,7 +41,7 @@ The run summary is written to `execution_report.json` in the work directory. Wit
 | `study/inputs/archive` | Interleaved binary time and moment values, byte offsets, record definitions and loading strata. |
 | `study/inputs/efficiency` | Spectra, interval bounds, retained nodes, queries and fatigue parameters used by the indexing comparisons. The entry point rebuilds these inputs. |
 
-The binary file `archive_my_timehistories.f64le` contains IEEE 754 little-endian float64 pairs (time in s, moment about the y axis in N m). The first pair of a record begins at `offset_bytes` in `archive_manifest.csv`. Read `data_rows` consecutive pairs. Columns 1 and 9 of each time history provide the time and the moment at 11.5 m, sampled every 0.05 s. The archive calculations use normalized spectra and equal record or stratum weights as specified for each summary. The tower queries use the two interface matrices and the stresses from separate unit moments of 1 N m at 87.5 m.
+The binary file `archive_my_timehistories.f64le` contains IEEE 754 little-endian float64 pairs (time in s, moment about the y axis in N m). The first pair of a record begins at `offset_bytes` in `archive_manifest.csv`. Read `data_rows` consecutive pairs. Columns 1 and 9 of each time history provide the time and the moment labeled 11.5 m, sampled every 0.05 s. The archive calculations use normalized spectra and equal record or stratum weights as specified for each summary. The tower queries use the two interface matrices and the stresses from separate unit moments of 1 N m at 87.5 m.
 
 ## Methods and results
 
@@ -74,7 +74,7 @@ The paths below start in `study`. Tables 1 and 2 describe the inputs above and t
 | S5 | `figure_data/data/F09_positive_ordering.csv` and `results/core/evaluations.csv`. Calculate the quantiles by interpolating at rank p(n−1) starting from zero. |
 | S6 | `results/core/combined_domain_summary.csv` and `results/core/uncertainty.csv`. Use one acceptance decision per query, width and half-width. |
 | S7 | `checks/science/competing_explanations_summary.csv` and the associated node and curve tables. |
-| S8 | `results/archive/full/record_qc.csv`. Group by design load case and give each record equal weight. |
+| S8 | `results/archive/full/record_qc.csv`. Group by DLC label and give each record equal weight. |
 | S9 | `results/archive/full/overall_domain_summary.csv` and `results/archive/full/domain_summary.csv`. |
 | S10 | `results/envelopes/envelopes.csv`. Use the equal-width approximations and multiply the signed errors by 100. |
 | S11 | `code/efficiency/run_efficiency.m`, `results/efficiency/numerical_consistency.csv` and `code/efficiency/independent_efficiency_check.py`. |
@@ -122,4 +122,4 @@ run_efficiency('benchmark', trial);
 
 ## Drawings
 
-The [panel map](artwork/Panel_sources.csv) gives the data and the plotting function for each panel of Figs. 1–11, Figs. S1–S8 and the graphical abstract. Follow the [drawing instructions](artwork/README.md) to generate editable PowerPoint, MATLAB and Illustrator files and vector exports. The drawing program accepts either the distributed tables or the fresh directory printed by the analysis entry point.
+The [panel map](artwork/Panel_sources.csv) gives the data and the plotting function for each panel of Figs. 1–11, Figs. S1–S9 and the graphical abstract. Follow the [drawing instructions](artwork/README.md) to generate editable PowerPoint, MATLAB and Illustrator files and vector exports. The drawing program accepts the distributed study tables or the directory returned by the analysis entry point. Figs. 1 and S9 also use tables in `extension/results`. See the [Fig. S9 instructions](artwork/README_S09.md) for drawing from recomputed spatial tables.

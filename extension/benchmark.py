@@ -1,9 +1,3 @@
-"""Budget-matched approximations and range-resolution sensitivity.
-
-Run with Python 3.12 and the parent package requirements. Output paths must
-be empty and external to the distributed data. Ratios are fractions. Here
-ranges are in MN m, coefficients in MPa/(MN m) and stresses in MPa.
-"""
 from pathlib import Path
 import argparse
 import numpy as np
@@ -228,7 +222,13 @@ def study(root):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=(
+        'Budget-matched approximations and range-resolution sensitivity.\n'
+        '\n'
+        'Run with Python 3.12 and the parent package requirements. Output paths must\n'
+        'be empty and external to the distributed data. Ratios are fractions. Here\n'
+        'ranges are in MN m, coefficients in MPa/(MN m) and stresses in MPa.\n'
+    ))
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

@@ -1,13 +1,3 @@
-"""Compare per-record moment spans with the highest occupied range bins.
-
-From the extension directory, run
-    python check_moment_spans.py --data-root ".." --output "results"
-
-The input path must point to the distributed Data and Code directory. No
-third-party packages are required. Each span uses samples from one file.
-The lower-edge comparison assumes that the range values are bin centres.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -69,7 +59,16 @@ def read_spans(stream, expected_count):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=(
+        'Compare per-record moment spans with the highest occupied range bins.\n'
+        '\n'
+        'From the extension directory, run\n'
+        '    python check_moment_spans.py --data-root ".." --output "../../checks/spans"\n'
+        '\n'
+        'The input path must point to the distributed Data and Code directory. No\n'
+        'third-party packages are required. Each span uses samples from one file.\n'
+        'The lower-edge comparison assumes that the range values are bin centres.\n'
+    ))
     parser.add_argument("--data-root", type=Path, default=Path(__file__).resolve().parents[1],
                         help="Path to the Data and Code directory")
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent / "results",

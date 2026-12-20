@@ -1,4 +1,3 @@
-"""Post hoc site-selection and angular-resolution tests for revised designs."""
 import os
 for key in ['OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'OMP_NUM_THREADS']:
     os.environ[key] = '1'
@@ -176,7 +175,7 @@ def grid_test(pool, data, folder, raw, cases, workers):
 
 
 def main():
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = argparse.ArgumentParser(description='Post hoc site-selection and angular-resolution tests for revised designs.')
     cli.add_argument('--data', type=Path, default=ROOT.parent)
     cli.add_argument('--folder', type=Path, default=ROOT/'rebuilt')
     cli.add_argument('--workers', type=int, default=4, choices=range(1,17))

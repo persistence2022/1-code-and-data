@@ -10,7 +10,7 @@ This figure reports a post hoc analysis of the revised designs. The source table
 
 ## Rebuild
 
-Use the full workflow in [README.md](README.md) or the following commands for Fig. S9 alone. Open Windows PowerShell 5.1 in the artwork directory with the programs and Python libraries specified in the parent instructions. Use the PDF exported by PowerPoint for publication. To use freshly generated spatial results, set `$env:FIG_SITE_RESULTS` to the directory containing the five spatial CSV files before running the drawing script. Otherwise the script looks for `extension/results` beside the selected study folder and then beside the artwork folder.
+Use the full workflow in [README.md](README.md) or the following commands for Fig. S9 alone. Open Windows PowerShell 5.1 in the artwork directory with the programs and Python libraries specified in the parent instructions. Use the PDF exported by PowerPoint for publication. For a fresh calculation, run both steps in the [additional analyses](../extension/README.md). Copy `top_by_design.csv` from the output of `selection.py` into the directory containing `expanded.csv`, `grid_damage_150.csv`, `grid_damage_156.csv` and `grid_damage_194.csv` from `site_damage.py`. Set `$env:FIG_SITE_RESULTS` to the absolute path of that directory before running the drawing script. Otherwise the script looks for `extension/results` beside the selected study folder and then beside the artwork folder.
 
 ```powershell
 $env:FIG_BUILD = Join-Path $env:TEMP ('figureS9_' + [guid]::NewGuid().ToString('N'))

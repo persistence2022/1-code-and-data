@@ -10,7 +10,7 @@ The scripts use MATLAB R2024b and Python 3.12 with NumPy and pandas from the par
 2. In a shell in the same directory, run `python site_damage.py --workers 4` with Python assertions enabled. Use `--workers 1` to reduce memory use.
 3. In MATLAB in the same directory, run `check_cycles`.
 
-All three commands write to `extension/rebuilt`. The published tables are in `extension/results`. To use other paths, supply the same two directories to each command, as `build_sites(dataRoot,outDir)`, `python site_damage.py --data DATA_ROOT --folder OUTPUT_DIR` and `check_cycles(dataRoot,outDir)`. Here DATA_ROOT is the directory containing `study`, `raw` and `projection`. Choose a separate output directory. If MATLAB has another copy of the analysis functions in its working directory, start a fresh session from the scripts directory.
+All three commands write to `extension/rebuilt`. The reference tables are in `extension/results`. For Fig. S9, also run `selection.py` as described in the [additional analyses](README.md) to obtain `top_by_design.csv`. To use other paths, supply the same two directories to each command, as `build_sites(dataRoot,outDir)`, `python site_damage.py --data DATA_ROOT --folder OUTPUT_DIR` and `check_cycles(dataRoot,outDir)`. Here DATA_ROOT is the directory containing `study`, `raw` and `projection`. Choose a separate output directory. If MATLAB has another copy of the analysis functions in its working directory, start a fresh session from the scripts directory.
 
 ## Selection and projection
 
@@ -18,7 +18,7 @@ For each of 12 revised designs the original four material locations come from `p
 
 Within each group and direction, the absolute nominal normal stress is maximized analytically over the circumference at each finite-element end. Among ends within a relative tolerance of 10⁻⁹ of the largest value, selection proceeds in increasing element number and then end number. The first qualifying end contributes its maximizing angle. Retaining all rules gives 18 entries per design, with possible repetitions. Equal single-action responses need not imply equal responses to a combined history.
 
-Each record supplies Mx, My, Mz, Fx, Fy and Fz in columns 50–55 at 87.5 m. The script verifies the record hash, channel labels and units. It places forces before moments and evaluates each stress history in MPa by multiplying the six-component dot product by 10⁻⁶. Rainflow counting treats each record as an open history. Residual half cycles carry weight 0.5. For a full stress range divided by 45(0.2)^(1/3) MPa, denoted z, the damage per cycle is min(z³,z⁵)/10⁷.
+Each record supplies Mx, My, Mz, Fx, Fy and Fz in columns 50–55, which carry the station label 87.5 m. The script verifies the record hash, channel labels and units. It places forces before moments and evaluates each stress history in MPa by multiplying the six-component dot product by 10⁻⁶. Rainflow counting treats each record as an open history. Residual half cycles carry weight 0.5. For a full stress range divided by 45(0.2)^(1/3) MPa, denoted z, the damage per cycle is min(z³,z⁵)/10⁷.
 
 ## Tables and checks
 

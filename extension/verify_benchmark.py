@@ -1,7 +1,3 @@
-"""Independent checks of the optional interpolation and resolution results.
-
-Run after benchmark.py with --data-root and --results. No files are written.
-"""
 from pathlib import Path
 import argparse
 import numpy as np
@@ -57,7 +53,11 @@ def check_table(seg, r, n, knee):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=(
+        'Independent checks of the optional interpolation and resolution results.\n'
+        '\n'
+        'Run after benchmark.py with --data-root and --results. No files are written.\n'
+    ))
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--results", type=Path, required=True)
     args = parser.parse_args()

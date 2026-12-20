@@ -1,6 +1,3 @@
-"""Finite directions and a coefficient box. Retention is the union over four sites.
-Usage: python directions.py --data-root "Data and Code" --output fresh_folder
-"""
 from pathlib import Path
 import argparse, os, hashlib, io, zipfile
 for key in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS']:
@@ -74,7 +71,10 @@ def main(root,out):
     v.to_csv(out/'direction_summary.csv')
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description=(
+        'Finite directions and a coefficient box. Retention is the union over four sites.\n'
+        'Usage: python directions.py --data-root ".." --output "../../checks/directions"\n'
+    ))
     parser.add_argument('--data-root',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     opts=parser.parse_args()

@@ -1,23 +1,3 @@
-"""Compare occupied rainflow cells with those of the two supplied matrices.
-
-From the extension directory, run
-    python check_moment_support.py --data-root ".." --output "results"
-
-The input path points to Data and Code. Only Python's standard library is
-needed. No lifetime frequency, extrapolation or occurrence weight is inferred.
-
-Each record is processed in isolation. "open" retains its original endpoints.
-"closed" rotates the samples to the first global maximum of the moment channel
-and appends that maximum. The three-point rainflow rule collapses plateaus,
-keeps reversals and endpoints, and closes the older of the last two ranges
-when it does not exceed the newer one. Boundary and residual half cycles and
-interior full cycles all contribute to occupancy. Each cell is either present
-or absent, regardless of multiplicity. The assumed uniform grid on each axis is
-defined by the first and last supplied centres and the number of bins. The
-maximum deviation from this grid is reported (1 N m for the My mean axis).
-Intervals are left-closed and right-open.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -123,7 +103,26 @@ def grid(rows, field):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=(
+        'Compare occupied rainflow cells with those of the two supplied matrices.\n'
+        '\n'
+        'From the extension directory, run\n'
+        '    python check_moment_support.py --data-root ".." --output "../../checks/occupancy"\n'
+        '\n'
+        "The input path points to Data and Code. Only Python's standard library is\n"
+        'needed. No lifetime frequency, extrapolation or occurrence weight is inferred.\n'
+        '\n'
+        'Each record is processed in isolation. "open" retains its original endpoints.\n'
+        '"closed" rotates the samples to the first global maximum of the moment channel\n'
+        'and appends that maximum. The three-point rainflow rule collapses plateaus,\n'
+        'keeps reversals and endpoints, and closes the older of the last two ranges\n'
+        'when it does not exceed the newer one. Boundary and residual half cycles and\n'
+        'interior full cycles all contribute to occupancy. Each cell is either present\n'
+        'or absent, regardless of multiplicity. The assumed uniform grid on each axis is\n'
+        'defined by the first and last supplied centres and the number of bins. The\n'
+        'maximum deviation from this grid is reported (1 N m for the My mean axis).\n'
+        'Intervals are left-closed and right-open.\n'
+    ))
     parser.add_argument("--data-root", type=Path, default=Path(__file__).resolve().parents[1],
                         help="Path to the Data and Code directory")
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent / "results",
