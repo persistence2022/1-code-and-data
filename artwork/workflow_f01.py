@@ -150,7 +150,7 @@ def validation(f):
  f.group('f to g');link(f,[(397,470),(397,482)],slate,1.15)
  f.line(2,485,523,485,grey,.67)
  head(f,7,0,490,'Check accuracy, spatial coverage and cost',525,76)
- f.text(518,498,'Full histories and spectra as references',10.2,slate,'right')
+ f.text(518,498,'Add 64 angles at each candidate end',10.2,slate,'right')
  f.group('g / Structural coverage')
  d=csv('results/core/combined_domain_summary')
  t=d[d.Factor==3].iloc[0]
@@ -173,14 +173,15 @@ def validation(f):
   f.text(257,y,('%.2f%%'%(100*v)),9.85,col,'right','b')
  f.group('g / Spatial coverage')
  bases=[study.parent,here.parent,Path(os.environ.get('FIG_SOURCE',str(here))).parent]
- fp=next((root/'extension/results/site_summary.csv' for root in bases if (root/'extension/results/site_summary.csv').is_file()),None)
- if fp is None:raise FileNotFoundError('The spatial comparison requires extension/results/site_summary.csv.')
+ file='spatial/results/records_grid_64.csv'
+ fp=next((root/file for root in bases if (root/file).is_file()),None)
+ if fp is None:raise FileNotFoundError(file)
  tab=pd.read_csv(fp)
- row=tab[(tab.Geometry=='all')&(tab.subset=='top4')].iloc[0]
- assert int(row.N)==1032 and int(row.over05)==591
- f.text(337,522,'4 vs 18 entries',10.95,ink,f='b')
- f.text(337,538,'591 of 1,032 pairs',10.1,orange,f='b')
- f.text(337,554,'Peak shortfall > 5%',9.8,ink)
+ count=int((tab.gap_pool>0.05).sum())
+ assert len(tab)==4104 and count==407
+ f.text(337,522,'Static vs expanded search',10.6,ink,f='b')
+ f.text(337,538,f'{count} of {len(tab):,} pairs',10.45,orange,f='b')
+ f.text(337,554,'Peak shortfall > 5%',9.9,ink)
  f.group('g / Timing')
  v=csv('results/efficiency/known_144_query_summary').set_index('Method').loc[names]
  for j,y in enumerate(v.QueryMedianSeconds):
@@ -190,8 +191,8 @@ def validation(f):
  f.text(455,554,'Time and bytes',9.75,slate,'left')
 
 def transfer(f):
- head(f,1,0,0,'Recover cycles after a thickness change',525,92)
- f.text(519,8,'342 records  ·  6 simultaneous loads at 87.5 m',10.6,slate,'right')
+ head(f,1,0,0,'Count cycles and sum damage at each fixed site',525,92)
+ f.text(519,8,'342 records  ·  6 channels labeled 87.5 m',10.6,slate,'right')
  f.group('a / Direction test')
  f.text(7,33,'Proportional response',11.2,green,'left','b')
  link(f,[(124,33),(150,33)],green,1.15)
@@ -229,14 +230,14 @@ def transfer(f):
 def F01():
  f=Fig('F01',666)
  f.source={
- 'a':'../projection/results/increment_trace.csv and sample_records.csv. The N–G01 midpoint brace trace shows nominal stress relative to its initial value in the first second of record 1. Orange dots mark retained interior samples. The displayed excerpt omits the remainder of the record.',
- 'b':'inputs/geometry/N_G03/model.json and results/geometry/N_G03/geometry_elements.csv supply the rigid links, the loading node and lattice centerlines. The fixed base and top of the lattice are at 0 and 81.9 m. The two 20-year spectra in results/core/spectra.csv are applied separately at 87.5 m. Their source station has not been established.',
+ 'a':'../projection/results/increment_trace.csv and sample_records.csv. The N–G01 midpoint brace trace shows nominal stress relative to its initial value in the first second of record 1. Orange dots mark retained interior samples. At each fixed site, sum the weighted record damages before comparing sites.',
+ 'b':'inputs/geometry/N_G03/model.json and results/geometry/N_G03/geometry_elements.csv supply the rigid links, the loading node and lattice centerlines. The fixed base and top of the lattice are at 0 and 81.9 m. The two 20-year spectra in results/core/spectra.csv are applied separately at 87.5 m. The simulated channels labeled 80.5 m match the occupied cells under the counting convention in Section S8.6.',
  'c':'Main text, Eqs. (1), (2) and (8). The derivative with respect to log coefficient holds between knee crossings.',
  'd':'Main text, Eqs. (11) and (12). Schematic ranges, with both boundaries in the tails.',
  'e':'results/core/domains.csv and nodes.csv for bending at width factor 0.5. Two extreme ranges in each tail and eight interior ranges are shown at the computed coordinates.',
  'f':'The request interval must be contained in the prescribed coefficient interval. Outside it, use direct summation of the full spectrum.',
- 'g':'results/core/combined_domain_summary.csv and results/geometry/{N,X3}_G03/geometry_elements.csv. Retention fractions use ../projection/results/sample_groups.csv and sample_records.csv. The shortfall in ../extension/results/site_summary.csv is one minus the four-entry peak divided by the 18-entry peak for the 86 highest four-entry peaks per revised design. Small bars show first-session median query times from results/efficiency/known_144_query_summary.csv in Fig. S8a order.'}
- f.note='A positive multiple of the new influence vector must lie in the tested box to use the reduced histories. The six synchronized loads are labeled 87.5 m. Separate 20-year spectra are used for the scalar stress law. For sample retention the four locations share one sequence per midpoint design. The 48 locations use a single common sequence. The spatial test concerns revised designs and uses full histories at a resistance factor of one.'
+ 'g':'results/core/combined_domain_summary.csv and results/geometry/{N,X3}_G03/geometry_elements.csv. Retention fractions use ../projection/results/sample_groups.csv and sample_records.csv. In ../spatial/results/records_grid_64.csv the shortfall is one minus the peak over static angles from both stages divided by the peak after adding 64 uniform angles at the same ends. Each of the 342 histories contributes one pair per revised design. Small bars show first-session median query times from results/efficiency/known_144_query_summary.csv in Fig. S8a order.'}
+ f.note='A positive multiple of the new influence vector must lie in the tested box to use the reduced histories. The six synchronized loads are labeled 87.5 m. Separate 20-year spectra are used for the scalar stress law. For sample retention the four locations share one sequence per midpoint design. The 48 locations use a single common sequence. The spatial search uses complete histories on the revised designs with a resistance factor of one. Record peaks compare candidate sites for one record. For cumulative damage, first sum across records at each fixed site.'
  transfer(f)
  idx=len(f.ops)
  inputs(f);law(f);partition(f);example(f);route(f);validation(f)

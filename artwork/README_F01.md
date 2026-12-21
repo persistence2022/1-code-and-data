@@ -10,11 +10,11 @@ The N–G03 lattice in (b) uses the member centerlines, all four fixed base node
 
 Panel (c) gives the slopes on either side of the knee and the derivative of the log damage ratio between crossings. Panel (d) is a schematic partition with boundary ranges assigned to the tails. Panel (e) shows the actual bending example at width factor 0.5. Filled points denote full-spectrum values, and open points show the retained spectrum. Panel (f) uses the full spectrum when a requested interval is not contained in the prescribed interval.
 
-Panel (g) uses width factor 3 for structural coverage. The two sample fractions pool the unions of four sites per design and the union across 48 sites, respectively. The spatial comparison uses complete histories and a resistance factor of one. For the largest 86 four-location peaks in each of 12 revised designs, 591 of 1,032 design–record pairs have a shortfall above 5% relative to the maximum over 18 candidate entries. Different entries may coincide. The bars beside the seven methods show the median query times from the first session in Fig. S8a order.
+Panel (g) uses width factor 3 for structural coverage. The two sample fractions pool the unions of four sites per design and the union across 48 sites, respectively. The spatial comparison uses complete histories and a resistance factor of one. For each revised design and record, compare the maximum damage at the original candidate angles from both stages with the maximum after adding 64 equally spaced angles at the same ends. The relative shortfall exceeds 5% in 407 of 4,104 pairs. To locate the maximum cumulative damage, sum across records at each fixed site before comparing sites. The bars beside the seven methods show the median query times from the first session in Fig. S8a order.
 
 ## Rebuild
 
-Start in the artwork directory with the parent package data and `../extension/results/site_summary.csv` available. Use the full workflow in README.md or the following sequence for Figure 1 alone. Use a new output directory outside the package. Use Windows PowerShell 5.1 with the Python libraries in requirements.txt and the fonts specified in README.md. Do not use the intermediate scene PDF for printing.
+Start in the artwork directory with the parent package data and `../spatial/results/records_grid_64.csv` available. Use the full workflow in README.md or the following sequence for Figure 1 alone. Use a new output directory outside the package. Use Windows PowerShell 5.1 with the Python libraries in requirements.txt and the fonts specified in README.md. Do not use the intermediate scene PDF for printing.
 
 ```powershell
 $env:FIG_BUILD = Join-Path $env:TEMP ('figure1_' + [guid]::NewGuid().ToString('N'))

@@ -32,11 +32,24 @@ def fixed(f,pr,small=1):
 def GA():
  f=Fig('GA',388)
  f.note='Exact preservation of fatigue damage as a positive transfer coefficient varies. The original and compressed spectra have nonnegative weights and share the same continuous two-slope stress–life law. Panel (b) illustrates bending at width factor 0.5. Panel (c) evaluates both channels at width factor 3. All plots are original vector objects.'
- f.source={'a':'results/geometry/N_G03/geometry_elements.csv, centerline coordinates of the 81.9 m lattice. The section mark refers to height 87.5 m. Lower diagram, Eq. (2) in logarithmic coordinates.','b':'results/core/spectra.csv, domains.csv and nodes.csv. My_Domain0.5. The two spectra use the same horizontal and vertical scales. Shading marks the interior. Tail and interior counts are 64, 8, 22 before compression and 2, 8, 2 afterward. Logarithmic cycle weights are drawn from −2 to 10.','c':'results/core/combined_domain_summary.csv, results/core/evaluations.csv. For both spectra at width factor 3, the intervals cover 76 of 96 My queries and 48 of 48 Mz queries. Storage is for the compressed spectra and bounds alone, excluding backup arrays. The other 20 queries use the full spectrum.'}
- f.group('Title');f.text(5,13,'When does compression preserve tower fatigue damage?',17.8,ink,'left','b');f.line(5,30,520,30,grey,.64)
+ f.source={'a':'results/geometry/N_G03/geometry_elements.csv, centerline coordinates of the 81.9 m lattice. The four rigid links and the interface node at 87.5 m come from inputs/geometry/N_G03/model.json. Lower diagram, Eq. (2) in logarithmic coordinates.','b':'results/core/spectra.csv, domains.csv and nodes.csv. My_Domain0.5. The two spectra use the same horizontal and vertical scales. Shading marks the interior. Tail and interior counts are 64, 8, 22 before compression and 2, 8, 2 afterward. Logarithmic cycle weights are drawn from −2 to 10.','c':'results/core/combined_domain_summary.csv, results/core/evaluations.csv. For both spectra at width factor 3, the intervals cover 76 of 96 My queries and 48 of 48 Mz queries. The interval arrays include bounds. Backup adds the full spectra for use outside the intervals. The other 20 queries use the full spectrum.'}
+ f.group('Title');f.text(5,13,'When can tower fatigue assessments reuse load data?',17.8,ink,'left','b');f.line(5,30,520,30,grey,.64)
  f.panel(1,3,36,115,231);f.text(26,44,'Tower loads',12.9,ink,'left','b')
  f.group('a / Lattice')
- proj=tower(f,'N',53,168,90,angle=25,el=10,pen=1.09,top=True);fixed(f,proj)
+ proj=tower(f,'N',53,168,90,angle=25,el=10,pen=1.09);fixed(f,proj)
+ f.group('a / Rigid links and loading node')
+ model=json.loads((study/'inputs/geometry/N_G03/model.json').read_text(encoding='utf-8-sig'))
+ cut=model['key_nodes']['cut']
+ node=lambda j:model['nodes'][j-1]
+ assert abs(node(cut)[2]-87.5)<1e-7
+ x0,y0,_=proj(node(cut))
+ for j in model['key_nodes']['lattice_top']:
+  assert {'master':cut,'slave':j} in model['rigid_links']
+  assert abs(node(j)[2]-81.9)<1.e-7
+  xx,yy,_=proj(node(j))
+  f.line(x0,y0,xx,yy,slate,.91)
+  f.circ(xx,yy,.99,ink)
+ f.circ(x0,y0,2.03,paper,blue,1.15)
  f.text(53,61,'87.5 m',10.5,slate)
  f.text(53,187,'~s~ = ~ar~',13,ink)
  link(f,[(86,125),(108,125)],slate,1.37)
@@ -86,30 +99,46 @@ def GA():
  f.text(445,162,'Max. relative error in 124 queries',10.15,ink)
  f.eq(445,179,'8.88 × 10^{−16}','error',13.45,green)
  f.line(378,195,512,195,grid,.71)
- f.text(445,209,'Storage without backup',10.55,ink)
- f.text(445,231,'31.0 % less',16.9,green,f='b')
- f.text(445,252,'2 784 → 1 920 bytes',11.15,ink)
+ f.text(445,209,'Spectrum storage (bytes)',10.6,ink,f='b')
+ f.text(382,231,'Interval arrays',10.7,ink,'left')
+ f.text(508,231,f'{int(v.Bytes):,}',11.8,green,'right','b')
+ f.text(382,252,'With full backup',10.7,ink,'left')
+ f.text(508,252,f'{int(v.Bytes+v.PooledBytes):,}',11.8,ink,'right','b')
  f.group('Common conditions');f.line(5,272,520,272,grey,.62)
  f.text(262.5,286,'Keep each interior weight and one power sum per tail',12.4,ink,f='b')
- f.text(168,304,'Fixed load direction and a two-slope law',10.8,slate)
+ f.text(168,304,'Fixed projection direction and a two-slope law',10.8,slate)
  f.text(385,304,'Interior   ~s~_{k}/~a~_{U} < ~r~ < ~s~_{k}/~a~_{L}',10.55,green)
  f.line(5,319,520,319,grey,.65)
- f.panel(4,3,327,518,61)
- f.text(26,335,'When the influence vector changes direction',12.9,ink,'left','b')
- f.text(28,360,'6 synchronized loads',10.95,ink,'left')
- link(f,[(126,360),(146,360)],slate,1.2)
- f.text(158,360,'Retain possible reversals',11.2,green,'left','b')
- link(f,[(280,360),(302,360)],slate,1.2)
- f.text(308,360,'Project and count',11,ink,'left')
- f.line(393,327,393,382,grid,.85)
- f.text(456,338,'53.80%',16,green,f='b')
- f.text(456,357,'of samples kept',10.6,ink)
- f.text(456,376,'4 locations per model',10.4,slate)
- f.text(29,377,'12 midpoint models, 342 records, identical cycle counts',10.5,slate,'left')
+ f.panel(4,3,327,248,61)
+ f.text(26,335,'A new projection direction',12.9,ink,'left','b')
+ f.group('d / Retained samples')
+ f.text(7,357,'6 loads',10.85,ink,'left')
+ link(f,[(43,357),(57,357)],slate,1.2)
+ f.text(63,357,'Keep possible reversals',10.4,green,'left','b')
+ link(f,[(174,357),(188,357)],slate,1.2)
+ f.text(195,357,'Recount',10.85,ink,'left')
+ f.text(7,377,'53.80% of samples in 12 four-site archives',10.65,slate,'left')
+ f.line(250,326,250,383,grid,.85)
+ f.panel(5,260,327,262,61)
+ f.text(283,335,'Which site governs?',12.9,ink,'left','b')
+ f.text(517,335,'X3–G02, equal weights',10.35,slate,'right')
+ f.group('e / Angular search')
+ f.text(264,357,'Add 64 angles per end',10.85,ink,'left')
+ link(f,[(370,357),(388,357)],slate,1.2)
+ f.text(394,357,'Sum by site, then rank',10.85,green,'left','b')
+ paths=[study.parent,here.parent,Path(os.environ.get('FIG_SOURCE',str(here))).parent]
+ name='spatial/results/fixed_grid_64.csv'
+ fp=next((root/name for root in paths if (root/name).is_file()),None)
+ if fp is None:raise FileNotFoundError(name)
+ fixed_sites=pd.read_csv(fp)
+ trial=fixed_sites.query("geometry=='X3_G02' and weight=='Equal'")
+ assert len(trial)==1 and round(trial.gap_pool.iloc[0]*100,2)==7.65
+ f.text(264,377,f'Peak cumulative damage falls {trial.gap_pool.iloc[0]:.2%} short at static angles',10.3,slate,'left')
  from projection_plots import tables
  dd=tables('GA',['joint_response'])['joint_response']
  assert dd.MaxRelativeError.max()<1.e-10 and len(dd)==16416
  assert abs(dd.Stored.sum()/dd.Rows.sum()-.5380)<.00005
  f.source['d']='../projection/results/joint_response.csv, sample_groups.csv. For each of 12 tower pairs the four fixed locations use a common set of samples from 342 simulated histories. The fraction pools sampling times within these groups. Each location uses the actual midpoint coefficients. MATLAB independently compared cycle ranges, means and counts.'
+ f.source['e']='../spatial/results/fixed_grid_64.csv. Each of 342 records has equal weight. The 7.65% shortfall compares the maximum cumulative damage at static peak angles from the two design stages with the maximum after adding 64 angles at every candidate end in X3–G02. All stresses use the revised design.'
  f.note+=' The direction test in (d) precedes range compression when the relative contributions of the six loads change.'
  f.save()

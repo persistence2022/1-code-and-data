@@ -8,6 +8,10 @@ The main workflow below covers the calculations in Supplementary Sections S1–S
 
 The manufacturer supplied two 20-year range–mean matrices derived from load histories. The model applies the spectra separately at the 87.5 m node. Under the counting and binning conventions of Section S8.6, the closed records labeled 80.5 m reproduce the occupied cells of both matrices. The joint fit estimates a common exposure multiplier per stratum for sensitivity analysis. All reference damage values use the supplied counts. Station labels identify the simulation channels. The six-action analysis uses the synchronous channels labeled 87.5 m.
 
+## Angular searches and sensitivity analyses
+
+Use the [spatial analysis](spatial/README.md) for the 32- and 64-angle searches, fixed-site accumulation, and sample retention in Section S8.7, Tables S27–S28 and Fig. 12. For the channel comparison in Section S8.6 and calibration bounds in Section S8.8 and Table S29, follow the [sensitivity calculations](sensitivity/README.md). Both use the fitted multipliers for their respective exposure comparisons. The six-channel site sums use open records. The moment spectra use records closed at the first maximum.
+
 ## Reproduce the analysis
 
 Use MATLAB R2024b and Python 3.12 with the packages in `requirements.txt`. The reference comparisons for rainflow counting use Signal Processing Toolbox. The structural, damage and interval calculations use base MATLAB and Python. The drawing workflow has separate dependencies in [artwork/README.md](artwork/README.md).
@@ -122,4 +126,4 @@ run_efficiency('benchmark', trial);
 
 ## Drawings
 
-The [panel map](artwork/Panel_sources.csv) gives the data and the plotting function for each panel of Figs. 1–11, Figs. S1–S9 and the graphical abstract. Follow the [drawing instructions](artwork/README.md) to generate editable PowerPoint, MATLAB and Illustrator files and vector exports. The drawing program accepts the distributed study tables or the directory returned by the analysis entry point. Figs. 1 and S9 also use tables in `extension/results`. See the [Fig. S9 instructions](artwork/README_S09.md) for drawing from recomputed spatial tables.
+The [panel map](artwork/Panel_sources.csv) gives the data and the plotting function for each panel of Figs. 1–12, Figs. S1–S9 and the graphical abstract. Follow the [drawing instructions](artwork/README.md) to generate editable PowerPoint, MATLAB and Illustrator files and vector exports. The drawing program accepts the distributed study tables or the directory returned by the analysis entry point. Figs. 1 and 12 and the graphical abstract use `spatial/results`. Fig. S9 uses `extension/results`. See the [Fig. S9 instructions](artwork/README_S09.md) for drawing from recomputed spatial tables.

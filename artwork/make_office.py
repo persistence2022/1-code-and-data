@@ -16,8 +16,7 @@ def prepare(n):
  j=json.loads((dest/(n+'.json')).read_text(encoding='utf8'));t=dest/(n+'_canvas.pptx')
  pres=Presentation();pres.slide_width=Pt(sc*j['w']);pres.slide_height=Pt(sc*j['h'])
  s=pres.slides.add_slide(pres.slide_layouts[6])
- s.notes_slide.notes_text_frame.text=j['note']+'\n\nSources relative to study unless marked otherwise\n'+'\n'.join(', '.join('('+x+')' for x in k if x.isalpha())+'   '+v for k,v in j['source'].items())
- prop=pres.core_properties;prop.author='';prop.title={'S09':'Spatial coverage and circumferential damage','F01':'Load spectrum compression and fatigue assessment','GA':'Compression of tower load spectra','F03':'Tower variants and structural checks'}[n];prop.comments='';prop.last_modified_by=''
+ prop=pres.core_properties;prop.author='';prop.title={'S09':'Spatial coverage and circumferential damage','F01':'Load histories and spectra in tower fatigue assessment','GA':'Reuse of tower fatigue data','F03':'Tower variants and structural checks'}[n];prop.comments='';prop.last_modified_by=''
  pres.save(t);print('Prepared',t)
 def elem(text,**params):
  base,tag=text.split(':');return E.Element('{'+ns[base]+'}'+tag,**params)
@@ -136,10 +135,21 @@ def bundle(n):
       kid(xf,'a:'+('chExt' if pre else 'ext'),cx=str(max(x2-x1,1)),cy=str(max(y2-y1,1)))
     print(n,'shapes',len(objects),'groups',len(r.findall('.//p:grpSp',ns)),'equations',len(r.findall('.//m:oMath',ns)))
     b=E.tostring(r,xml_declaration=True,encoding='UTF-8',standalone=True)
+   if part.filename=='docProps/thumbnail.jpeg':continue
+   if part.filename=='_rels/.rels':
+    r=E.fromstring(b)
+    for rel in list(r):
+     if rel.get('Type','').endswith('/thumbnail'):r.remove(rel)
+    b=E.tostring(r,xml_declaration=True,encoding='UTF-8',standalone=True)
+   if part.filename=='docProps/app.xml':
+    r=E.fromstring(b)
+    for child in list(r):
+     if E.QName(child).localname in ('TotalTime','Words','Paragraphs','HeadingPairs','TitlesOfParts','Company','Manager'):r.remove(child)
+    b=E.tostring(r,xml_declaration=True,encoding='UTF-8',standalone=True)
    if part.filename=='docProps/core.xml':
     r=E.fromstring(b)
-    for a in r:
-     if E.QName(a).localname in ('creator','lastModifiedBy','description','revision'):a.text=None
+    for a in list(r):
+     if E.QName(a).localname in ('creator','lastModifiedBy','description','revision','created','modified'):r.remove(a)
     b=E.tostring(r,xml_declaration=True,encoding='UTF-8',standalone=True)
    z.writestr(part.filename,b)
 if __name__=='__main__'and sys.argv[1]=='bundle':bundle(sys.argv[2])

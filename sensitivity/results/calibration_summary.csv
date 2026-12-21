@@ -1,0 +1,5 @@
+design,added,calibrations,interior_ranges,interior_freedoms,vertices_in_bands_of_three_or_more,max_abs_error_pct,max_abs_error_floor20_pct
+Crossings,0,2,19,17,60,0.5523448181760408,0.4418758545408326
+Linear,9,11,19,9,17,0.07967476944155147,0.06373981555324118
+Log,9,11,19,11,23,0.14058896124669354,0.11247116899735485
+Crossings,9,11,19,0,0,0.0,0.0

@@ -9,7 +9,7 @@
  [switch]$NumericalOnly
 )
 $ErrorActionPreference='Stop'
-$selected=@('F01','F02','F03','F04','F05','F06','F07','F08','F09','F10','F11','S01','S02','S03','S04','S05','S06','S07','S08','S09','GA')
+$selected=@('F01','F02','F03','F04','F05','F06','F07','F08','F09','F10','F11','F12','S01','S02','S03','S04','S05','S06','S07','S08','S09','GA')
 $diagrams=@('F01','F03','S09','GA')
 $target=[IO.Path]::GetFullPath($BuildFolder)
 if(Test-Path -LiteralPath $target){throw "Choose an unused output folder."}
