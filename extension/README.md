@@ -6,8 +6,10 @@ Use the parent package environment and leave the input tree intact. Run the pare
 |---|---|---|
 | S8.1, S20 | Sample times for a finite set of directions and for a box of coefficients | direction_records.csv, direction_summary.csv |
 | S8.2, S21 | Ranking by peak, duration-normalized peak and estimated peak, plus midpoint compression | selection_pairs.csv and printed summaries |
-| S8.3, S22–S23 and Fig. S9 | Additional sites, open-record rainflow counts and three circumferential grids | site_summary.csv, expanded.csv, grid_summary.csv, cycle_checks.csv, top_by_design.csv, combined_errors.csv |
-| S8.3, S22 | [Paired four-site comparisons and static ties](README_paired_sites.md) | paired_sites.csv, paired_sites_by_design.csv, tied_sites.csv, tie_positions.csv, tie_peaks.csv, tie_summary.csv, tie_grid.csv |
+| S8.3, S22–S23 and Fig. S9 | Additional sites, open-record rainflow counts and three nested grids for the initial X3–G04 records | site_summary.csv, expanded.csv, grid_summary.csv, cycle_checks.csv, top_by_design.csv, combined_errors.csv |
+| S8.3, S22 A–B | [Paired four-site comparisons and static ties](README_paired_sites.md) | paired_sites.csv, paired_sites_by_design.csv, tied_sites.csv, tie_positions.csv, tie_peaks.csv, tie_summary.csv, tie_grid.csv |
+| S8.3, S22 C and S23 | [Seven static loads, both stages and nine X3–G04 grids](README_seven.md) | seven_sites.csv, seven_peaks.csv, seven_summary.csv, seven_grid.csv |
+| S8.3, S23 | [Grids for N–G04, X3–G03 and N–G03](README_fixed_record_grid.md) | fixed_record_grid.csv, fixed_record_profiles.csv, fixed_record_locations.csv |
 | S8.4, S24 | Common storage budgets and continuous error extrema | budget_summary.csv, budget_extrema.csv, budget_queries.csv, budget_nodes.csv |
 | S8.5, S25 | Lower and upper bin edges, uniform within-bin ranges and a separate scale test | resolution_summary.csv, resolution_queries.csv, scale_sensitivity.csv |
 | S8.6, S26 | Per-record spans and occupied cells under two endpoint conventions | moment_spans.csv, moment_span_summary.csv, moment_support.csv, moment_support_summary.csv |
@@ -31,9 +33,10 @@ $env:OMP_NUM_THREADS = "1"
 python check_exposure.py --data-root .. --output ../../checks/exposure
 ```
 
-3. Run the [two site comparisons for Table S22](README_paired_sites.md) after computing the selection tables. The comparison using all tied ends requires an additional static solve and access to the raw histories.
-4. To redraw Fig. S9 from the recomputed tables, place a copy of `../../checks/selection/top_by_design.csv` beside `rebuilt/expanded.csv` and follow the [Fig. S9 instructions](../artwork/README_S09.md).
-5. See [the approximation and resolution notes](README_benchmark.md) for the independent numerical checks. Compare counts and identifiers exactly and floating-point results to the precision reported in the tables. The column `Truth` is the four-location maximum in the revised design. `Dexpanded` is the maximum over 18 entries. The ratio `shortfall` uses the latter as its denominator. The comparison with grid maxima is made after cycle counting at fixed locations. The angle grids need not include all 18 candidate angles.
+3. Run the [site comparisons for panels A and B of Table S22](README_paired_sites.md) after computing the selection tables. The comparison using all tied ends requires an additional static solve and access to the raw histories.
+4. Follow the [seven-load analysis](README_seven.md) for panel C of Table S22 and the nine X3–G04 rows of Table S23, then the [fixed-record grid analysis](README_fixed_record_grid.md) for the remaining 18 rows of Table S23. Start from this directory for each analysis.
+5. To redraw Fig. S9 from the recomputed tables, place a copy of `../../checks/selection/top_by_design.csv` beside `rebuilt/expanded.csv` and follow the [Fig. S9 instructions](../artwork/README_S09.md).
+6. See [the approximation and resolution notes](README_benchmark.md) for the independent numerical checks. Compare counts and identifiers exactly and floating-point results to the precision reported in the tables. The column `Truth` is the four-location maximum in the revised design. `Dexpanded` is the maximum over 18 entries. The ratio `shortfall` uses the latter as its denominator. The comparison with grid maxima is made after cycle counting at fixed locations. The angle grids need not include all 18 candidate angles.
 
 In `combined_errors.csv` the ranking selects either all records or the 86 largest direct peaks per design over four (D4) or 18 (D18) entries. Local errors compare the covariance estimate with D4. Combined errors compare the same estimate with D18. Spatial shortfall is 1 − D4/D18. Under and over counts use strict inequalities at the stated tolerance. UnderWithLocalWithin counts pairs for which the absolute local error is at most that tolerance and the combined error is below its negative.
 

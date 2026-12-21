@@ -1,5 +1,4 @@
 function tied_sites(dataRoot, outDir)
-% Evaluate every nearly tied end on the revised structure.
 root=fileparts(fileparts(mfilename('fullpath')));
 if nargin<1, dataRoot=fileparts(root); end
 if nargin<2, outDir=fullfile(root,'rebuilt'); end

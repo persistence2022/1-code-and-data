@@ -47,7 +47,6 @@ def check_sites(root, folder):
                 [old.My, old.Mz], [loc.y1, loc.z1], atol=1e-9, rtol=1e-7)
             np.testing.assert_allclose([old.theta, source.theta_rad], loc.theta_rad, atol=1e-12, rtol=0)
             assert new.rule == loc.Group + "_" + loc.Channel
-            # A tied maximum can occur at more than one element end.
             np.testing.assert_allclose(
                 abs(new[loc.Channel]), peak.k_peak_Pa_per_Nm, rtol=1.01e-9, atol=0)
         for ids in (ORIGINAL, RESELECTED):

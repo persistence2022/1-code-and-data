@@ -1,4 +1,3 @@
-"""Assess the sensitivity of fatigue peaks to tied static maxima."""
 import argparse
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor

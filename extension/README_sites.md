@@ -33,3 +33,4 @@ Each record supplies Mx, My, Mz, Fx, Fy and Fz in columns 50–55, which carry t
 
 Record 194 (DLC 2.4B) gave the largest four-entry shortfall in top4. Records 150 and 156 (DLC 1.2) are high-damage operating cases in the same design with different yaw angles. These three examples were chosen after inspecting the results. The grids test angular resolution for those records only. Coincident maxima on successive grids do not establish a continuous circumferential maximum. The finite-element calculations cover brace and crossbar ends and exclude local weld stresses, legs and fatigue mechanisms outside the nominal range law.
 
+For Table S22, panel C and the nine X3–G04 records in Table S23, continue with the [seven static loads](README_seven.md). For the other three designs in Table S23, use the [fixed record identifiers](README_fixed_record_grid.md).

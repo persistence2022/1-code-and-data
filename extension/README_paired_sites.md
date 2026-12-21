@@ -69,3 +69,5 @@ The MATLAB table contains 432 entries, with 12 per N design and 24 per X3 design
 | PeakAll | Peak18 and all eligible My and Mz ends from both stages |
 
 Panel B uses PeakAll as the denominator. Its columns correspond to All, Archived, Peak18 and Rate in the Order field with Topology set to All. The 22-entry comparison uses Peak22. All sets are finite and may contain repeated points. The independent grid calculation in Table S23 supplies the reference for `tie_grid.csv`. Each percentage gap is 100 times one minus the ratio of the indicated candidate peak to the maximum over the 32-angle grid.
+
+For Table S22, panel C and the nine X3–G04 records in Table S23, continue with the [seven static loads](README_seven.md). For the other three designs in Table S23, use the [fixed record identifiers](README_fixed_record_grid.md).
